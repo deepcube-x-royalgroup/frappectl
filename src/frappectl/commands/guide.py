@@ -37,8 +37,9 @@ SITE ACCESS
   frappectl auth login <url> --oauth --name <profile> --description "..."
 
   Always log in with --oauth. OAuth stores no secret, and its tokens refresh
-  automatically. It needs a terminal and a local browser. If you do not have a
-  terminal, ask the human to run the auth login command above. Do not put
+  automatically. It needs a terminal and a browser; over SSH, the human pastes
+  the redirect URL back into the terminal. If you do not have a terminal, ask
+  the human to run the auth login command above. Do not put
   credentials in command arguments, files or logs.
 
 ORIENT YOURSELF (do this before you guess a field name or a DocType name)
@@ -61,6 +62,10 @@ DOCUMENTS (create, read, update, delete, and lifecycle)
   To filter, repeat -f field=value. The operators >, <, >=, <=, and like also
   work. For other operators, use --filters-json
   '[["status","in",["Paid","Overdue"]]]'.
+
+  Respect the field rules that `doctype show` gives. The desk UI evaluates
+  depends_on, mandatory_depends_on and read_only_depends_on, but the
+  server does not, so check them yourself before you write.
 
 REPORTS AND READ-ONLY SQL
   frappectl report run "Accounts Receivable" -f company="Frappe" --json
